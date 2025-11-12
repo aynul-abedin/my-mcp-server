@@ -1,0 +1,39 @@
+{
+  "name": "my-mcp-server",
+  "displayName": "My MCP Server",
+  "description": "A sample MCP server with calculator tool, greeting resource, and help prompt",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://github.com/yourusername/my-mcp-server",
+  "runtime": {
+    "type": "node",
+    "version": ">=18.0.0"
+  },
+  "transport": {
+    "type": "http",
+    "port": 3000,
+    "endpoint": "/mcp"
+  },
+  "build": {
+    "install": "npm install",
+    "compile": "npm run build"
+  },
+  "start": {
+    "command": "node",
+    "args": ["build/index.js"]
+  },
+  "environment": {
+    "PORT": {
+      "description": "Port for the HTTP server",
+      "default": "3000",
+      "required": false
+    }
+  },
+  "capabilities": {
+    "tools": ["calculate"],
+    "resources": ["greeting://{name}"],
+    "prompts": ["help"]
+  },
+  "tags": ["calculator", "example", "demo", "greeting"]
+}
